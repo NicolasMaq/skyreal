@@ -1,4 +1,4 @@
-<title>AI Overview — SKYREAL</title>
+<title>AI Overview FR - SKYREAL</title>
 <meta name="description" content="Visibilité de skyreal.tech dans les AI Overviews de Google">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,8 @@
     --src:#e07a1e; --src-bg:#fdf0e2;
     --pan:#2e9e5b; --pan-bg:#e6f5ec;
     --brand:#6c4de0; --brand-bg:#efeafd;
+    --seo:#5a6478; --seo-bg:#eef0f5; --seo-bg-h:#e4e7f0;
+    --trig-bg:#f2eefc; --trig-bg-h:#e9e2fa;
     --bad:#d63a3a; --bad-bg:#fbe9e9;
     --ok:#2e9e5b;
     --shadow:0 1px 2px rgba(20,30,60,.04),0 8px 24px rgba(20,30,60,.06);
@@ -25,6 +27,8 @@
       --src:#f2a24e; --src-bg:#3a2915;
       --pan:#5cc985; --pan-bg:#16311f;
       --brand:#a487ff; --brand-bg:#241a44;
+      --seo:#8791a6; --seo-bg:#20242e; --seo-bg-h:#272c38;
+      --trig-bg:#221b38; --trig-bg-h:#2a2145;
       --bad:#ff6b6b; --bad-bg:#3a1c1c; --ok:#5cc985;
       --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
     }
@@ -37,6 +41,8 @@
     --src:#f2a24e; --src-bg:#3a2915;
     --pan:#5cc985; --pan-bg:#16311f;
     --brand:#a487ff; --brand-bg:#241a44;
+    --seo:#8791a6; --seo-bg:#20242e; --seo-bg-h:#272c38;
+    --trig-bg:#221b38; --trig-bg-h:#2a2145;
     --bad:#ff6b6b; --bad-bg:#3a1c1c; --ok:#5cc985;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
   }
@@ -86,6 +92,8 @@
   .rc.cumul .sub b{color:var(--ink);font-family:"Space Grotesk",sans-serif}
 
   /* controls */
+  .readnote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;padding:12px 16px;margin:20px 0 4px;font-size:12.5px;line-height:1.55;color:var(--ink-2);max-width:100%}
+  .readnote b{color:var(--ink)}
   .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px}
   .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
   .seg button{border:none;background:none;font-family:Inter;font-size:12.5px;font-weight:600;color:var(--ink-3);padding:6px 13px;border-radius:6px;cursor:pointer}
@@ -102,6 +110,12 @@
   thead .grp th{font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:600;text-align:center;vertical-align:middle;padding:11px 8px;color:#fff}
   thead .grp .g-cit{background:var(--cit)} thead .grp .g-src{background:var(--src)} thead .grp .g-pan{background:var(--pan)}
   thead .grp .g-plain{background:var(--surface-2);color:var(--ink-2)}
+  thead .grp .g-trig{background:var(--brand);color:#fff}
+  thead .grp .g-seo{background:var(--seo);color:#fff}
+  /* fond de cellule distinctif pour la colonne SEO (l'en-tête Déclenchement garde son fond via .g-trig) */
+  thead .sub th.c-seo{background:var(--seo-bg)}
+  tbody td.c-seo{background:var(--seo-bg)}
+  tbody tr:hover td.c-seo{background:var(--seo-bg-h)}
   thead .sub th{padding:6px 8px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--line-strong);background:var(--surface-2);cursor:pointer;user-select:none;white-space:nowrap}
   thead .sub th.kw{text-align:left;padding-left:18px}
   thead .sub th .lab{font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
@@ -202,13 +216,20 @@
           <div class="ctr"><b id="cov-pct">—</b><span class="frac">avec marque</span></div>
         </div>
         <div class="sub">
-          <b id="cov-brand">—</b><br>
-          <b id="cov-trig">—</b> (déclenchent une AIO)<br>
-          <b id="cov-notrig">—</b>
+          <b id="cov-brand">—</b> — skyreal.tech cité dans l'AIO<br>
+          <b id="cov-trig">—</b> — AIO déclenchée, skyreal.tech absent<br>
+          <b id="cov-notrig">—</b> — aucune AIO déclenchée
         </div>
       </div>
     </div>
   </section>
+
+  <div class="readnote">
+    <b>Comment lire ce tableau :</b> la colonne <b style="color:var(--brand)">Déclenchement AIO</b> indique si <b>Google</b> affiche une AI Overview sur la requête.
+    Les 3 colonnes <b style="color:var(--cit)">Citations</b> / <b style="color:var(--src)">Sources</b> / <b style="color:var(--pan)">Panneau</b> indiquent si une page du <b>NDD</b> est citée comme source dans cette AIO.
+    Un « Permanent » dans la colonne « Déclenchement », mais un (—) dans les 3 colonnes suivantes signifie que <b>l'AIO se déclenche très souvent, mais que le NDD n'y est pas cité</b> : ce sont des opportunités de contenu à (re)travailler.
+    La colonne <b style="color:var(--seo)">Pos. Seo.</b> concerne les résultats naturels classiques, distincts de l'AIO.
+  </div>
 
   <div class="controls">
     <div class="seg" id="seg-dev">
@@ -240,17 +261,18 @@
           <tr class="grp">
             <th class="g-plain">Mot-clé</th>
             <th class="g-plain">Support</th>
+            <th class="g-trig">Déclenchement AIO</th>
             <th class="g-cit" colspan="2">Citations</th>
             <th class="g-src" colspan="2">Sources des citations</th>
             <th class="g-pan" colspan="2">Panneau de sources</th>
             <th class="g-plain">Évolution</th>
-            <th class="g-plain">Déclenchement</th>
-            <th class="g-plain">Pos. Seo.</th>
+            <th class="g-seo">Pos. Seo.</th>
             <th class="g-plain">Volume</th>
           </tr>
           <tr class="sub" id="subhead">
             <th class="kw" data-k="kw"><span class="lab">Mot-clé</span><span class="ar">↕</span></th>
             <th data-k="dev"><span class="ar">↕</span></th>
+            <th class="c-trig" data-k="trig"><span class="ar">↕</span></th>
             <th data-k="cit_p"><span class="lab">Prés.</span><span class="ar">↕</span></th>
             <th data-k="cit_r"><span class="lab">Rang</span><span class="ar">↕</span></th>
             <th data-k="src_p"><span class="lab">Prés.</span><span class="ar">↕</span></th>
@@ -258,8 +280,7 @@
             <th data-k="pan_p"><span class="lab">Prés.</span><span class="ar">↕</span></th>
             <th data-k="pan_r"><span class="lab">Rang</span><span class="ar">↕</span></th>
             <th data-k="evo"><span class="ar">↕</span></th>
-            <th data-k="trig"><span class="ar">↕</span></th>
-            <th data-k="nat"><span class="ar">↕</span></th>
+            <th class="c-seo" data-k="nat"><span class="ar">↕</span></th>
             <th data-k="volume"><span class="ar">↕</span></th>
           </tr>
         </thead>
@@ -270,16 +291,16 @@
 
   <footer>
     <div class="leg">
-      <span><i style="background:var(--cit)"></i>Citations — SKYREAL cité dans le texte de la réponse IA</span>
-      <span><i style="background:var(--src)"></i>Sources des citations — page SKYREAL rattachée à une citation</span>
-      <span><i style="background:var(--pan)"></i>Panneau de sources — SKYREAL parmi les sources listées</span>
+      <span><i style="background:var(--cit)"></i>Citations — skyreal.tech cité en lien dans la réponse IA</span>
+      <span><i style="background:var(--src)"></i>Sources des citations — page skyreal.tech rattachée à une citation</span>
+      <span><i style="background:var(--pan)"></i>Panneau de sources — skyreal.tech parmi les sources listées</span>
       <span><i style="background:var(--bad)"></i>Rouge — indicateur faible / déclenchement « rare »</span>
     </div>
     <div class="note">
       <b>Déclenchement</b> = fréquence à laquelle la requête fait apparaître une AI Overview sur la période :
       <b style="color:var(--ok)">Permanent</b> (≥90 % des jours), <b style="color:var(--cit)">Fréquent</b> (50–89 %),
       <b style="color:var(--src)">Intermittent</b> (15–49 %), <b style="color:var(--bad)">Rare</b> (&lt;15 %).
-      <b>Présence</b> = part des jours où SKYREAL apparaît dans ce type d'AIO. <b>Rang</b> = position (1 = en tête).
+      <b>Présence</b> = part des jours où skyreal.tech apparaît dans ce type d'AIO. <b>Rang</b> = position (1 = en tête).
       <b>Évolution</b> = variation moyenne du rang entre le début et la fin de période (▲ places gagnées / ▼ perdues / → stable).
       <b>Pos. Seo.</b> = position dans les résultats naturels (SEO) classiques.
       Chaque mot-clé est suivi séparément sur <b>PC</b> et <b>Mobile</b>.
@@ -315,13 +336,13 @@ function rk(o,cls){
   return '<td><span class="rank '+cls+(o.rank>=8?' bad':'')+'">'+o.rank+'</span></td>';
 }
 function trigCell(t){
-  if(t===0||t==null) return '<td><span class="empty">—</span></td>';
+  if(t===0||t==null) return '<td class="c-trig"><span class="empty">—</span></td>';
   const L=trigLevel(t);
-  return '<td><span class="trig '+L.cls+'"><span class="pip"></span>'+L.lbl+' <span class="pct">('+t+'%)</span></span></td>';
+  return '<td class="c-trig"><span class="trig '+L.cls+'"><span class="pip"></span>'+L.lbl+' <span class="pct">('+t+'%)</span></span></td>';
 }
 function natCell(n){
-  if(n==null) return '<td><span class="empty">—</span></td>';
-  return '<td><span class="nat'+(n>10?' bad':'')+'">'+n+'</span></td>';
+  if(n==null) return '<td class="c-seo"><span class="empty">—</span></td>';
+  return '<td class="c-seo"><span class="nat'+(n>10?' bad':'')+'">'+n+'</span></td>';
 }
 function devIco(dev){ return dev==='desktop'?'PC':'Mobile'; }
 
@@ -391,11 +412,11 @@ function render(){
     return '<tr'+(first?' class="grp-first"':'')+'>'+
       '<td class="kw"><span class="stat '+r.status+'"></span>'+r.kw+'</td>'+
       '<td class="dev">'+devIco(r.dev)+'</td>'+
+      trigCell(a.trig)+
       pres(a.cit,'cit')+rk(a.cit,'cit')+
       pres(a.src,'src')+rk(a.src,'src')+
       pres(a.pan,'pan')+rk(a.pan,'pan')+
       '<td>'+evoCell(a)+'</td>'+
-      trigCell(a.trig)+
       natCell(a.nat)+
       '<td class="vol">'+(r.volume?r.volume.toLocaleString('fr-FR'):'—')+'</td>'+
     '</tr>';
@@ -427,9 +448,9 @@ function initRecap(){
   const totalKw=u.brand_kw+u.trig_kw+u.notrig_kw;
   const covPct=Math.round(100*u.brand_kw/totalKw);
   document.getElementById('cov-pct').textContent=covPct+'%';
-  document.getElementById('cov-brand').textContent=u.brand_kw+' avec marque';
-  document.getElementById('cov-trig').textContent=u.trig_kw+' sans marque';
-  document.getElementById('cov-notrig').textContent=u.notrig_kw+' sans déclenchement';
+  document.getElementById('cov-brand').textContent=u.brand_kw;
+  document.getElementById('cov-trig').textContent=u.trig_kw;
+  document.getElementById('cov-notrig').textContent=u.notrig_kw;
   setDonut('donut-cov',covPct);
 }
 
