@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapports SKYREAL — Portail</title>
+<meta name="description" content="Portail des rapports de suivi de visibilité SEO & GEO de skyreal.tech (AI Overviews Google FR & US).">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#f5f6f9; --surface:#ffffff; --surface-2:#eef0f5;
+    --ink:#171b26; --ink-2:#4a5266; --ink-3:#79839a;
+    --line:#e2e5ee; --line-strong:#cfd4e2;
+    --brand:#6c4de0; --brand-bg:#efeafd;
+    --pan:#2e9e5b; --pan-bg:#e6f5ec;
+    --fr:#2563d9; --fr-bg:#e8f0fe;
+    --us:#e07a1e; --us-bg:#fdf0e2;
+    --shadow:0 1px 2px rgba(20,30,60,.04),0 8px 24px rgba(20,30,60,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#12141b; --surface:#1a1d27; --surface-2:#22262f;
+      --ink:#eef1f7; --ink-2:#b3bacb; --ink-3:#7f889d;
+      --line:#2b2f3b; --line-strong:#3a3f4e;
+      --brand:#a487ff; --brand-bg:#241a44;
+      --pan:#5cc985; --pan-bg:#16311f;
+      --fr:#6aa0ff; --fr-bg:#1a2740;
+      --us:#f2a24e; --us-bg:#3a2915;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12141b; --surface:#1a1d27; --surface-2:#22262f;
+    --ink:#eef1f7; --ink-2:#b3bacb; --ink-3:#7f889d;
+    --line:#2b2f3b; --line-strong:#3a3f4e;
+    --brand:#a487ff; --brand-bg:#241a44;
+    --pan:#5cc985; --pan-bg:#16311f;
+    --fr:#6aa0ff; --fr-bg:#1a2740;
+    --us:#f2a24e; --us-bg:#3a2915;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 22px 70px}
+
+  header.top{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
+  .brand{display:flex;flex-direction:column;gap:8px}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:28px;letter-spacing:-.01em;margin:0}
+  h1 span{color:var(--pan)}
+  .sub{font-size:13.5px;color:var(--ink-2);margin-top:2px;max-width:560px}
+  .theme-toggle{background:var(--surface);border:1px solid var(--line);color:var(--ink-2);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:Inter}
+  .theme-toggle:hover{border-color:var(--line-strong)}
+
+  .month-block{margin-bottom:30px}
+  .month-hd{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .month-hd h2{font-family:"Space Grotesk",sans-serif;font-size:16px;font-weight:600;margin:0;color:var(--ink)}
+  .month-hd .rule{flex:1;height:1px;background:var(--line)}
+  .month-hd .badge{font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-bg);border-radius:999px;padding:3px 10px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+  a.report{display:flex;flex-direction:column;gap:12px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+  a.report:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .r-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .flag{font-size:12px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:4px 12px}
+  .flag.fr{color:var(--fr);background:var(--fr-bg)}
+  .flag.us{color:var(--us);background:var(--us-bg)}
+  .arrow{color:var(--ink-3);font-size:18px;line-height:1}
+  a.report:hover .arrow{color:var(--brand)}
+  .r-title{font-family:"Space Grotesk",sans-serif;font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.3}
+  .r-desc{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .r-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .stat{font-size:11px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+  .stat b{color:var(--ink);font-family:"Space Grotesk",sans-serif}
+
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.6}
+  footer b{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="eyebrow">Suivi de visibilité — SEO &amp; GEO</div>
+      <h1>Rapports <span>SKYREAL</span></h1>
+      <div class="sub">Visibilité de skyreal.tech dans les AI Overviews de Google (marchés France &amp; États-Unis). Sélectionnez un rapport ci-dessous.</div>
+    </div>
+    <button class="theme-toggle" id="tt">Thème clair / sombre</button>
+  </header>
+
+  <div class="month-block">
+    <div class="month-hd">
+      <h2>Septembre 2026</h2>
+      <span class="badge">Dernier</span>
+      <span class="rule"></span>
+    </div>
+    <div class="grid">
+
+      <a class="report" href="/aio-fr/2026-09/">
+        <div class="r-top">
+          <span class="flag fr">France</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+        <div class="r-title">AI Overview — France</div>
+        <div class="r-desc">Suivi des positions et citations de la marque dans les AI Overviews Google.fr.</div>
+        <div class="r-stats">
+          <span class="stat"><b>61</b> mots-clés</span>
+          <span class="stat"><b>112</b> déclenchements</span>
+          <span class="stat"><b>71%</b> citent la marque</span>
+        </div>
+      </a>
+
+      <a class="report" href="/aio-us/2026-09/">
+        <div class="r-top">
+          <span class="flag us">États-Unis</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+        <div class="r-title">AI Overview — US</div>
+        <div class="r-desc">Suivi des positions et citations de la marque dans les AI Overviews Google.com (US).</div>
+        <div class="r-stats">
+          <span class="stat"><b>142</b> mots-clés</span>
+          <span class="stat"><b>150</b> déclenchements</span>
+          <span class="stat"><b>52,7%</b> citent la marque</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    <b>Rapports SKYREAL</b> — mis à jour mensuellement. Chaque rapport possède une URL permanente ; les mois précédents restent accessibles.<br>
+    Période de mesure du dernier lot : 03/08/2026 &rarr; 02/09/2026.
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('tt');
+    btn.addEventListener('click',function(){
+      var cur=root.getAttribute('data-theme');
+      var dark=cur==='dark'||(cur===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+      root.setAttribute('data-theme',dark?'light':'dark');
+    });
+  })();
+</script>
+</body>
+</html>
